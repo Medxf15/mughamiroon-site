@@ -74,7 +74,7 @@ function runEye() {
 // ── الأسئلة ──
 let ph = { joined: [], plays: [] };
 const pct = () => { const n = ph.plays.length || 1; return (v) => Math.round((ph.plays.filter((x) => +x[1] === v).length / n) * 100); };
-const opts = (o, r, done, two) => { const p = S.phones && ph.plays.length ? pct() : null; return `<div class="op ${two ? "two" : ""}">${o.map((x, i) => `<div class="${done && r ? (i + 1 === r ? "y" : "z") : ""}">${p && (done || two) ? `<u style="width:${p(i + 1)}%"></u>` : ""}<b>${two ? "" : "أبج"[i]}</b><span>${esc(x)}</span>${p && (done || two) ? `<em>${p(i + 1)}%</em>` : ""}</div>`).join("")}</div>`; };
+const opts = (o, r, done, two) => { const p = S.phones && ph.plays.length ? pct() : null; return `<div class="op ${two ? "two" : ""}">${o.map((x, i) => `<div class="${done && r ? (i + 1 === r ? "y" : "z") : ""}">${p && (done || !r) ? `<u style="width:${p(i + 1)}%"></u>` : ""}<b>${two ? "" : "أبج"[i]}</b><span>${esc(x)}</span>${p && (done || !r) ? `<em>${p(i + 1)}%</em>` : ""}</div>`).join("")}</div>`; };
 function itemHtml() {
   const I = S.item, d = I.t === "vote" ? VOTE[I.id] : DATA[I.t][I.id], T = meta(I.t), end = I.st === "done"; let b = "";
   const why = end && d.w ? `<div class="wy">${esc(d.w)}</div>` : "";
