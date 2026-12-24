@@ -56,7 +56,7 @@ h1,h2{font-family:Lalezar;font-weight:400;margin:0;line-height:1.2}
 .rs{display:flex;gap:calc(4*var(--u));justify-content:center;align-items:flex-end;height:calc(27*var(--u));margin-top:calc(1*var(--u))}.rs div{flex:0 1 calc(18*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font:400 calc(3.2*var(--u))/1.2 Lalezar;text-align:center}
 .rs b{font-size:calc(7*var(--u));font-weight:400;line-height:1.1}.rs i{display:block;width:100%;background:var(--c);border-radius:calc(1*var(--u)) calc(1*var(--u)) 0 0}
 /* النقاط */
-#ft{display:flex;gap:calc(1.2*var(--u));padding:0 calc(3*var(--u)) calc(2*var(--u))}#ft:empty{display:none}
+#ft{display:flex;gap:calc(1.2*var(--u));padding:0 calc(3*var(--u)) max(calc(2*var(--u)),40px)}#ft:empty{display:none}
 #ft div{flex:1;background:var(--c);color:var(--k);border-radius:calc(1*var(--u));display:flex;align-items:center;gap:calc(1*var(--u));padding:calc(.5*var(--u)) calc(2*var(--u));font:400 calc(3.3*var(--u))/1.3 Lalezar;opacity:.62;min-width:0}
 #ft div.on{opacity:1;box-shadow:0 0 0 calc(.5*var(--u)) var(--ink)}#ft span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ft b{font-size:calc(5*var(--u));font-weight:400;line-height:1}#ft small{font:700 calc(1.9*var(--u))/1 "IBM Plex Sans Arabic"}
 #ft.fl div{opacity:1}
@@ -64,7 +64,7 @@ h1,h2{font-family:Lalezar;font-weight:400;margin:0;line-height:1.2}
 #side{width:400px;height:100%;flex:none;box-shadow:0 0 30px rgba(0,0,0,.4)}#side[hidden]{display:none}
 #cog{position:fixed;bottom:10px;left:10px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(127,140,200,.35);color:var(--ink);cursor:pointer;opacity:.25;display:grid;place-items:center;z-index:6}#cog:hover,#cog:focus-visible{opacity:1}#cog .ic{width:22px;height:22px}
 #dot{position:fixed;top:8px;left:8px;width:12px;height:12px;border-radius:50%;background:#D9342B;z-index:6}
-#qr,#go{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(10,14,44,.94);color:#fff;text-align:center}#qr[hidden],#go[hidden]{display:none}
+#qr,#go{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#0F1540;color:#fff;text-align:center}#qr[hidden],#go[hidden]{display:none}
 #qr .bx1{display:flex;gap:calc(5*var(--u));align-items:center;text-align:start}#qr svg{width:calc(32*var(--u));height:calc(32*var(--u));background:#fff;border-radius:calc(1.4*var(--u));padding:calc(1*var(--u))}
 #qr h2{font-size:calc(6*var(--u))}#qr p{font-size:calc(2.6*var(--u));color:#C9D1F5;margin:.4em 0;max-width:15em}
 #qr button,#go button{font:700 calc(2.6*var(--u))/1.2 "IBM Plex Sans Arabic";border:0;border-radius:calc(1*var(--u));background:#E6297A;color:#fff;padding:calc(1.2*var(--u)) calc(3*var(--u));cursor:pointer;margin:calc(.6*var(--u))}#go button.g,#qr button.g{background:rgba(255,255,255,.16)}
