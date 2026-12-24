@@ -1,0 +1,7 @@
+/* خطوط محلية (رخصة OFL) عشان الصفحة تفتح بسرعة بدون مواقع خارجية */
+@font-face{font-family:Lalezar;src:url(../assets/f/lz-a.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+FB50-FEFF,U+200C-200F}
+@font-face{font-family:Lalezar;src:url(../assets/f/lz-l.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+2212}
+@font-face{font-family:Plex;font-weight:500 600;src:url(../assets/f/ip6-a.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+FB50-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:700;src:url(../assets/f/ip7-a.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+FB50-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:500 600;src:url(../assets/f/ip6-l.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+2212}
+@font-face{font-family:Plex;font-weight:700;src:url(../assets/f/ip6-l.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+2212}
