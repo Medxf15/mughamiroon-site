@@ -1,0 +1,72 @@
+/* الاتجاه: لوحة نتائج صالة رياضية. أرقام كبيرة بيضاء مثل ألواح القلب، والأرضية كحلية هادئة.
+   اللحظة الغنية: المربع المفتوح يملأ الشاشة بلون نوعه. التوقيع: شريط مهارة الخماسي. وحدة القياس u = 1/100 من الشاشة. */
+body{--u:min(1vw,1.7778vh)}body.sd{--u:min(calc((100vw - 400px)/100),1.7778vh)}
+.dk{--bg:#141B4B;--bg2:#1E2866;--ink:#fff;--mut:#B7C0EC;--tile:#F7F8FD;--tink:#1B2560;--ln:rgba(255,255,255,.16)}
+.lt{--bg:#EEF1FA;--bg2:#fff;--ink:#141B4B;--mut:#4E5785;--tile:#29378F;--tink:#fff;--ln:rgba(20,27,75,.16)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:600 calc(2*var(--u))/1.45 "IBM Plex Sans Arabic",Tahoma,sans-serif;display:flex}
+#app{flex:1;min-width:0;height:100%;display:grid;grid-template-rows:auto 1fr auto}
+.ic{width:1.1em;height:1.1em;flex:none}.ob{width:100%;height:100%}
+#hd{display:flex;align-items:center;gap:calc(1.6*var(--u));padding:calc(1*var(--u)) calc(2.4*var(--u));background:#fff;color:#1B2560;position:relative}
+#hd::after{content:"";position:absolute;inset:auto 0 calc(-.5*var(--u)) 0;height:calc(.5*var(--u));background:linear-gradient(to left,#F28A2E 20%,#F2D43A 0 40%,#1FAF6B 0 60%,#0A64E6 0 80%,#E6297A 0)}
+#hd img{height:calc(4.2*var(--u))}#hd b{font:400 calc(3.2*var(--u))/1.2 Lalezar;flex:1}
+#hd .t{font:400 calc(5*var(--u))/1 Lalezar;font-variant-numeric:tabular-nums;direction:ltr;min-width:calc(8*var(--u));text-align:center;border-radius:calc(.8*var(--u));padding:0 calc(1*var(--u))}
+#hd .t.run{background:#1B2560;color:#fff}#hd .t.low{background:#D9342B;color:#fff}
+#st{min-height:0;padding:calc(2.6*var(--u)) calc(3*var(--u)) calc(1.6*var(--u));display:flex;align-items:center;justify-content:center;position:relative}
+#st>*{width:100%}
+h1,h2{font-family:Lalezar;font-weight:400;margin:0;line-height:1.2}
+/* الترحيب */
+.home{text-align:center}.home h1{font-size:calc(13*var(--u))}.home p{font-size:calc(3.2*var(--u));color:var(--mut);margin:0}
+.home .w{display:flex;justify-content:center;gap:calc(1.6*var(--u));margin-top:calc(3*var(--u))}.home .w i{width:calc(7*var(--u));height:calc(7*var(--u));border-radius:50%;display:grid;place-items:center;font-size:calc(3.6*var(--u))}
+/* اللوحة */
+.bd{display:grid;gap:calc(1.2*var(--u));height:100%}
+.bt{position:relative;border:0;border-radius:calc(1*var(--u));background:var(--tile);color:var(--tink);font:400 calc(8*var(--u))/1 Lalezar;display:grid;place-items:center;cursor:pointer;overflow:hidden;padding:0;min-height:0}
+.bt::after{content:"";position:absolute;inset:50% 0 auto;height:calc(.22*var(--u));background:var(--bg);opacity:.6}.bt span{position:relative;z-index:1}
+.bt:hover{filter:brightness(.94)}.bt:focus-visible{outline:calc(.5*var(--u)) solid #E6297A}
+.bt.o{background:none;border:calc(.22*var(--u)) solid var(--ln);cursor:default;color:var(--c)}.bt.o::after{display:none}.bt.o .ic{width:calc(5*var(--u));height:calc(5*var(--u))}
+.n12 .bt{font-size:calc(11*var(--u))}
+/* البطاقة */
+.it{display:grid;grid-template-rows:auto 1fr;height:100%;border-radius:calc(1.6*var(--u));overflow:hidden;background:var(--bg2);animation:fl .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes fl{from{transform:perspective(120vw) rotateX(-70deg);opacity:.2}to{transform:none;opacity:1}}
+.ih{background:var(--c);color:var(--k);display:flex;align-items:center;gap:calc(1.4*var(--u));padding:calc(1.1*var(--u)) calc(2.4*var(--u));font:400 calc(4*var(--u))/1.2 Lalezar}
+.ih .ic{width:calc(5*var(--u));height:calc(5*var(--u))}.ih span{flex:1}.ih em{font:700 calc(2.3*var(--u))/1.2 "IBM Plex Sans Arabic";font-style:normal}
+.ib{min-height:0;padding:calc(1.4*var(--u)) calc(4*var(--u));display:flex;flex-direction:column;justify-content:center;gap:calc(1.5*var(--u));text-align:center}
+.q{font-size:calc(4.7*var(--u));line-height:1.3;font-weight:700;text-wrap:balance}.q.s{font-size:calc(3.6*var(--u))}.q.l{font-size:calc(7*var(--u));line-height:1.25}
+.it h2{font-size:calc(7.6*var(--u));line-height:1.1}.how{font-size:calc(2.9*var(--u));color:var(--mut)}
+.fx{display:flex;justify-content:center;gap:calc(4*var(--u));font-size:calc(2.8*var(--u));color:var(--mut)}.fx b{color:var(--ink)}
+.op{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(1.6*var(--u))}
+.op div{border:calc(.3*var(--u)) solid var(--ln);border-radius:calc(1.2*var(--u));padding:calc(1.2*var(--u)) calc(.8*var(--u));display:flex;align-items:center;justify-content:center;gap:.4em;font-size:calc(3.5*var(--u));line-height:1.3;font-weight:700}
+.op b{font:400 calc(4.6*var(--u))/1.1 Lalezar;color:var(--mut)}
+.op .y{background:#1FAF6B;border-color:#1FAF6B;color:#04240f}.op .y b{color:#04240f}.op .z{opacity:.32}
+.an{font:400 calc(8*var(--u))/1.2 Lalezar;color:#1B1300;background:#F2D43A;border-radius:calc(1.2*var(--u));padding:calc(.6*var(--u)) calc(3*var(--u));margin:0 auto;animation:pop .35s}.an.m{font-size:calc(5*var(--u))}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.wy{font-size:calc(2.8*var(--u));color:var(--mut)}
+/* ألعاب الشاشة */
+.gr{display:grid;gap:calc(1.2*var(--u));justify-content:center}.gr>div{width:var(--s);height:var(--s);background:#fff;border-radius:calc(1*var(--u));padding:12%;position:relative}
+.gr .nn{position:absolute;inset:4% auto auto 6%;font:400 calc(1.9*var(--u))/1 Lalezar;color:#1B2560}.gr .fp{display:block;width:100%;height:100%;transform:scaleX(-1)}.gr .hit{outline:calc(.8*var(--u)) solid #E6297A}.gr .dm{opacity:.3}
+.bl{position:relative;width:calc(80*var(--u));height:calc(31*var(--u));margin:0 auto}.bl i{position:absolute;width:calc(5.6*var(--u));height:calc(5.6*var(--u))}
+.sq{width:calc(26*var(--u));height:calc(26*var(--u));border-radius:calc(2*var(--u));margin:0 auto;display:grid;place-items:center;font:400 calc(7*var(--u))/1 Lalezar;color:#fff}
+.sl{display:flex;justify-content:center;gap:calc(1*var(--u))}.sl div{flex:0 1 calc(10.5*var(--u));height:calc(13*var(--u));border-radius:calc(1*var(--u));display:grid;place-items:center;font:400 calc(2.7*var(--u))/1 Lalezar;color:#fff}
+/* السحب والمؤقت */
+.ce{text-align:center}.ce .l{font-size:calc(3.6*var(--u));color:var(--mut)}.ce .v{font:400 calc(12*var(--u))/1.2 Lalezar;text-wrap:balance}.ce .v.n{font-size:calc(26*var(--u));line-height:1}.ce .v.x{font-size:calc(8*var(--u))}
+.ce .v.ok{animation:pop .4s}
+.tb{font:400 calc(32*var(--u))/1 Lalezar;font-variant-numeric:tabular-nums;direction:ltr}.tb.low{color:#FF7A6E}.lt .tb.low{color:#C42626}
+.br{height:calc(5*var(--u));border-radius:calc(2.5*var(--u));background:var(--ln);overflow:hidden;margin:calc(2*var(--u)) calc(6*var(--u)) 0}.br i{display:block;height:100%;background:#1FAF6B;border-radius:inherit;transition:width .5s}
+/* النتيجة */
+.rs{display:flex;gap:calc(4*var(--u));justify-content:center;align-items:flex-end;height:calc(27*var(--u));margin-top:calc(1*var(--u))}.rs div{flex:0 1 calc(18*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font:400 calc(3.2*var(--u))/1.2 Lalezar;text-align:center}
+.rs b{font-size:calc(7*var(--u));font-weight:400;line-height:1.1}.rs i{display:block;width:100%;background:var(--c);border-radius:calc(1*var(--u)) calc(1*var(--u)) 0 0}
+/* النقاط */
+#ft{display:flex;gap:calc(1.2*var(--u));padding:0 calc(3*var(--u)) calc(2*var(--u))}#ft:empty{display:none}
+#ft div{flex:1;background:var(--c);color:var(--k);border-radius:calc(1*var(--u));display:flex;align-items:center;gap:calc(1*var(--u));padding:calc(.5*var(--u)) calc(2*var(--u));font:400 calc(3.3*var(--u))/1.3 Lalezar;opacity:.62;min-width:0}
+#ft div.on{opacity:1;box-shadow:0 0 0 calc(.5*var(--u)) var(--ink)}#ft span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ft b{font-size:calc(5*var(--u));font-weight:400;line-height:1}#ft small{font:700 calc(1.9*var(--u))/1 "IBM Plex Sans Arabic"}
+#ft.fl div{opacity:1}
+/* لوحة جانبية وباركود */
+#side{width:400px;height:100%;flex:none;box-shadow:0 0 30px rgba(0,0,0,.4)}#side[hidden]{display:none}
+#cog{position:fixed;bottom:10px;left:10px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(127,140,200,.35);color:var(--ink);cursor:pointer;opacity:.25;display:grid;place-items:center;z-index:6}#cog:hover,#cog:focus-visible{opacity:1}#cog .ic{width:22px;height:22px}
+#dot{position:fixed;top:8px;left:8px;width:12px;height:12px;border-radius:50%;background:#D9342B;z-index:6}
+#qr,#go{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(10,14,44,.94);color:#fff;text-align:center}#qr[hidden],#go[hidden]{display:none}
+#qr .bx1{display:flex;gap:calc(5*var(--u));align-items:center;text-align:start}#qr svg{width:calc(32*var(--u));height:calc(32*var(--u));background:#fff;border-radius:calc(1.4*var(--u));padding:calc(1*var(--u))}
+#qr h2{font-size:calc(6*var(--u))}#qr p{font-size:calc(2.6*var(--u));color:#C9D1F5;margin:.4em 0;max-width:15em}
+#qr button,#go button{font:700 calc(2.6*var(--u))/1.2 "IBM Plex Sans Arabic";border:0;border-radius:calc(1*var(--u));background:#E6297A;color:#fff;padding:calc(1.2*var(--u)) calc(3*var(--u));cursor:pointer;margin:calc(.6*var(--u))}#go button.g,#qr button.g{background:rgba(255,255,255,.16)}
+#go h1{font-size:calc(10*var(--u))}#go p{font-size:calc(2.6*var(--u));color:#C9D1F5;margin:0 0 1em}
+@media (prefers-reduced-motion:reduce){.it,.an,.ce .v.ok{animation:none}}
