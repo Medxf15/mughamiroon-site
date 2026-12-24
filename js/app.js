@@ -536,11 +536,11 @@ function viewLeague() {
       const meet = ms[0] && I.meet[ms[0].meeting_id];
       const lr = S.league_rounds.find((x) => x.round === r);
       const kidsIn = ms.flatMap((m) => [...L.kidsOf(S, m.home_id), ...L.kidsOf(S, m.away_id)]);
-      return `<section class="round"><header><h3>الجولة ${r}${ms[0] && ms[0].stage !== "league" ? " · " + (ms[0].stage === "final" ? "النهائي" : "المركز الثالث") : ""}</h3><span class="muted">${meet ? "اللقاء " + meet.number + " · " + fmtDate(meet.meet_date) : ""}</span></header>
+      return `<section class="round"><header><h3>الجولة ${r}${ms[0] && ms[0].stage !== "league" ? " · " + ({ final: "النهائي", third: "المركز الثالث", semi: "نصف النهائي" }[ms[0].stage]) : ""}</h3><span class="muted">${meet ? "اللقاء " + meet.number + " · " + fmtDate(meet.meet_date) : ""}</span></header>
         ${ms.map((m) => matchCard(m, edit)).join("")}
         <div class="spirit-round"><span>🏅 لاعب الروح الرياضية للجولة</span>${edit ? `<select data-act="roundspirit" data-r="${r}" aria-label="لاعب الروح للجولة ${r}"><option value="">—</option>${kidsIn.map((k) => `<option value="${k.id}" ${lr && lr.spirit_kid === k.id ? "selected" : ""}>${esc(L.kidName(k))}</option>`).join("")}</select>` : `<b>${lr && lr.spirit_kid ? esc(L.kidName(I.kid[lr.spirit_kid])) : "—"}</b>`}</div>
       </section>`;
-    }).join("") + (edit ? `<div class="row-btns"><button class="btn ghost" data-act="addfinal">إضافة النهائي ومباراة المركز الثالث (من الترتيب الحالي)</button></div>` : "");
+    }).join("") + (edit ? `<div class="row-btns"><button class="btn ghost" data-act="addfinal">إضافة النهائي ومباراة المركز الثالث (من نتائج نصف النهائي)</button></div>` : "");
   } else if (ui.leagueTab === "table") {
     const st = L.standings(S);
     body = `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>القافلة</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>الفارق</th><th>لعب نظيف</th><th>النقاط</th></tr></thead><tbody>${st.map((s, i) => `<tr><td class="num">${i + 1}</td><td><span class="sw" style="${carStyle(I.car[s.id])}"></span>${esc(carName(s.id))}</td><td class="num">${s.p}</td><td class="num">${s.w}</td><td class="num">${s.d}</td><td class="num">${s.l}</td><td class="num">${s.gf}</td><td class="num">${s.ga}</td><td class="num">${s.gf - s.ga}</td><td class="num">${s.fair}</td><td class="num"><b>${s.pts}</b></td></tr>`).join("")}</tbody></table></div>
@@ -549,9 +549,13 @@ function viewLeague() {
     const st = L.standings(S); const sc = L.scorers(S); const kp = L.keepers(S); const sp = L.spiritRace(S, I);
     const fin = S.matches.find((m) => m.stage === "final" && m.played);
     const champ = fin ? (fin.home_goals > fin.away_goals ? fin.home_id : fin.away_goals > fin.home_goals ? fin.away_id : null) : null;
+    const runner = champ ? (champ === fin.home_id ? fin.away_id : fin.home_id) : null;
+    const tm = S.matches.find((m) => m.stage === "third" && m.played);
+    const third = tm ? (tm.home_goals > tm.away_goals ? tm.home_id : tm.away_goals > tm.home_goals ? tm.away_id : null) : null;
+    const podium = champ ? `<ol class="race"><li>🥇 ${esc(carName(champ))}</li><li>🥈 ${esc(carName(runner))}</li>${third ? `<li>🥉 ${esc(carName(third))}</li>` : ""}</ol>` : "";
     const award = (icon, title, who, how, list) => `<section class="award"><header><span class="ic">${icon}</span><div><h3>${title}</h3><p class="muted small">${how}</p></div></header><p class="lead-name">${who}</p>${list}</section>`;
     body = `<div class="awards">
-      ${award("🏆", "كأس بطل الدوري", champ ? esc(carName(champ)) : st[0] && st[0].p ? "المتصدر الآن: " + esc(carName(st[0].id)) : "—", "القافلة الفائزة في النهائي. قبل النهائي يظهر المتصدر.", "")}
+      ${award("🏆", "كأس بطل الدوري", champ ? esc(carName(champ)) : st[0] && st[0].p ? "المتصدر الآن: " + esc(carName(st[0].id)) : "—", "القافلة الفائزة في النهائي، ثم الوصيف، ثم الفائز بمباراة المركز الثالث.", podium)}
       ${award("⚽", "كأس هداف الدوري", sc[0] ? esc(L.kidName(I.kid[sc[0].kid])) + ` <span class="num">(${sc[0].n})</span>` : "—", "أكثر مغامر سجّل أهدافًا.", sc.length ? `<ol class="race">${sc.slice(0, 5).map((x) => `<li>${esc(L.kidName(I.kid[x.kid]))}<b class="num">${x.n}</b></li>`).join("")}</ol>` : "")}
       ${award("🧤", "كأس أفضل حارس", kp[0] ? esc(L.kidName(I.kid[kp[0].kid])) : "—", "أكثر مباريات بشباك نظيفة، ثم أقل معدل أهداف. اختر حارس كل قافلة في المباراة.", kp.length ? `<ol class="race">${kp.slice(0, 5).map((x) => `<li>${esc(L.kidName(I.kid[x.kid]))}<b class="num">${x.clean} نظيفة · ${x.games} مباراة</b></li>`).join("")}</ol>` : "")}
       ${award("🏅", "كأس أفضل لاعب (الروح الرياضية)", sp[0] ? esc(L.kidName(I.kid[sp[0].kid])) : "—", "لا يعتمد على المهارة: لاعب روح الجولة +3، لاعب روح المباراة +2، بطاقة زرقاء +2، نقطة روح رياضية في اللقاء +1، صفراء −1، حمراء −3.", sp.length ? `<ol class="race">${sp.slice(0, 5).map((x) => `<li>${esc(L.kidName(I.kid[x.kid]))}<b class="num">${x.pts}</b></li>`).join("")}</ol>` : "")}
@@ -1121,8 +1125,17 @@ document.addEventListener("click", async (e) => {
     case "goaldel": await guard(() => db.remove("goals", { id }), "حُذف الهدف"); await guard(() => reload("goals")); return render();
     case "cardadd": { const mid = Number(id); const kid = sel("mck-" + mid).value; if (!kid) return toast("اختر اللاعب.", "err"); return doUndoable("سُجّلت البطاقة", () => db.insert("cards", [{ match_id: mid, kid_id: kid, color: sel("mcc-" + mid).value, reason: sel("mcr-" + mid).value.trim() }]), (r) => db.remove("cards", { id: first(r).id }), ["cards"]); }
     case "carddel": await guard(() => db.remove("cards", { id }), "حُذفت البطاقة"); await guard(() => reload("cards")); return render();
-    case "addfinal": { if (S.matches.some((m) => m.stage === "final")) return toast("النهائي مضاف من قبل.", "err"); const st = L.standings(S); if (st.length < 4) return; const last = S.meetings[S.meetings.length - 1];
-      return doUndoable("أُضيف النهائي", () => db.insert("matches", [{ round: 7, stage: "final", meeting_id: last && last.id, home_id: st[0].id, away_id: st[1].id }, { round: 7, stage: "third", meeting_id: last && last.id, home_id: st[2].id, away_id: st[3].id }]), async (r) => { for (const x of r) await db.remove("matches", { id: x.id }); }, ["matches"]); }
+    case "addfinal": { if (S.matches.some((m) => m.stage === "final")) return toast("النهائي مضاف من قبل.", "err"); const last = S.meetings[S.meetings.length - 1];
+      const semis = S.matches.filter((m) => m.stage === "semi");
+      let fin, thd;
+      if (semis.length === 2) {
+        if (!semis.every((m) => m.played)) return toast("سجّل نتيجتي نصف النهائي أول.", "err");
+        const tie = semis.find((m) => (m.home_goals || 0) === (m.away_goals || 0)); if (tie) return toast("نصف نهائي متعادل: سجّل الفائز بالترجيح بزيادة هدف له في النتيجة، ثم أضف النهائي.", "err");
+        const win = (m) => (m.home_goals > m.away_goals ? m.home_id : m.away_id), lose = (m) => (m.home_goals > m.away_goals ? m.away_id : m.home_id);
+        fin = [win(semis[0]), win(semis[1])]; thd = [lose(semis[0]), lose(semis[1])];
+      } else { const st = L.standings(S); if (st.length < 4) return; fin = [st[0].id, st[1].id]; thd = [st[2].id, st[3].id]; }
+      const mid = (semis[0] && semis[0].meeting_id) || (last && last.id);
+      return doUndoable("أُضيف النهائي", () => db.insert("matches", [{ round: 8, stage: "final", meeting_id: mid, home_id: fin[0], away_id: fin[1] }, { round: 8, stage: "third", meeting_id: mid, home_id: thd[0], away_id: thd[1] }]), async (r) => { for (const x of r) await db.remove("matches", { id: x.id }); }, ["matches"]); }
     case "meetsave": { const mid = Number(id); const o = I.meet[mid]; const prev = { theme: o.theme, skill: o.skill, diwan: o.diwan, observation: o.observation, meet_date: o.meet_date };
       return doUndoable("حُفظت بيانات اللقاء", () => db.update("meetings", { id: mid }, { theme: sel("mt-theme").value.trim(), skill: sel("mt-skill").value.trim(), diwan: sel("mt-diwan").value.trim(), observation: sel("mt-obs").value.trim(), meet_date: sel("mt-date").value }), () => db.update("meetings", { id: mid }, prev), ["meetings"]); }
     case "meetadd": { const d = sel("mt-new").value; if (!d) return toast("اختر تاريخ اللقاء.", "err"); if (S.meetings.some((x) => x.meet_date === d)) return toast("فيه لقاء بنفس التاريخ.", "err");

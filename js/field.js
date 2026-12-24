@@ -186,14 +186,14 @@ export function initField(ctx) {
   function statusOf(m) { const t = tGet(m.id); return m.played ? "✓ انتهت" : t.ph === "pre" && !m.started_at ? "لم تبدأ" : t.ph === "end" ? "بانتظار الاعتماد" : "⏱ جارية"; }
   function matchRow(m, href, md) {
     const h = md.car(m.home_id), a = md.car(m.away_id);
-    return `<a class="fmatch ${m.played ? "done" : ""}" href="${href}"><span class="fm-st">${statusOf(m)}${m.stage !== "league" ? " · " + (m.stage === "final" ? "النهائي" : "المركز الثالث") : ""}</span>
+    return `<a class="fmatch ${m.played ? "done" : ""}" href="${href}"><span class="fm-st">${statusOf(m)}${m.stage !== "league" ? " · " + ({ final: "النهائي", third: "المركز الثالث", semi: "نصف النهائي" }[m.stage]) : ""}</span>
       <div class="fm-row">${teamChip(h)}<b class="num">${scoreOf(m)}</b>${teamChip(a)}</div><span class="fm-go">${m.played ? "افتح" : "افتح المباراة ←"}</span></a>`;
   }
 
   // matches grouped by round, no dates: the league is open and is played in order as time allows
   function roundsHTML(list, href, md) {
     const rs = [...new Set(list.map((x) => x.round))];
-    return rs.map((r) => { const ms = list.filter((x) => x.round === r); return `<div class="fround"><h4>الجولة ${r}${ms[0].stage !== "league" ? " · " + (ms[0].stage === "final" ? "النهائي" : "المركز الثالث") : ""}</h4><div class="fmatches">${ms.map((x) => matchRow(x, href(x), md)).join("")}</div></div>`; }).join("");
+    return rs.map((r) => { const ms = list.filter((x) => x.round === r); return `<div class="fround"><h4>الجولة ${r}${ms[0].stage !== "league" ? " · " + ({ final: "النهائي", third: "المركز الثالث", semi: "نصف النهائي" }[ms[0].stage]) : ""}</h4><div class="fmatches">${ms.map((x) => matchRow(x, href(x), md)).join("")}</div></div>`; }).join("");
   }
   // ======== staff: الملعب ========
   function viewField() {
@@ -224,7 +224,7 @@ export function initField(ctx) {
         <p class="muted small">فوز 3، تعادل 1، و+1 لعب نظيف يعطيه الحكم آخر المباراة.</p></section>
       <details class="panel fsec-d"><summary><h3>📅 جدول الدوري كامل</h3></summary>
         ${rounds.map((r) => { const ms = S.matches.filter((x) => x.round === r); const mt = ms[0] && I.meet[ms[0].meeting_id];
-          return `<div class="fround"><h4>الجولة ${r}${ms[0] && ms[0].stage !== "league" ? " · " + (ms[0].stage === "final" ? "النهائي" : "المركز الثالث") : ""} </h4>${ms.map((x) => matchRow(x, "#match/" + x.id, md)).join("")}</div>`; }).join("") || '<p class="muted">ما فيه جدول.</p>'}
+          return `<div class="fround"><h4>الجولة ${r}${ms[0] && ms[0].stage !== "league" ? " · " + ({ final: "النهائي", third: "المركز الثالث", semi: "نصف النهائي" }[ms[0].stage]) : ""} </h4>${ms.map((x) => matchRow(x, "#match/" + x.id, md)).join("")}</div>`; }).join("") || '<p class="muted">ما فيه جدول.</p>'}
         <p><a class="btn ghost sm" href="#league">التعديل المتقدم (الحراس، لاعب الروح، الجوائز)</a></p></details>`, "field");
   }
   function builder(S) {
@@ -308,7 +308,7 @@ export function initField(ctx) {
     const fin = (t.ph === "end" || ui.finish === m.id) && !m.played && ed;
     ui.lock = fin ? m.id : null;
     $app().innerHTML = `<div class="mx ${m.played ? "played" : ""}">
-      <header class="mx-top"><a class="mx-back" href="${ui.back}">→ رجوع</a><span class="mx-round">${m.stage === "final" ? "النهائي" : m.stage === "third" ? "المركز الثالث" : "الجولة " + m.round}</span><span id="mx-save" class="mx-save ok">✓ محفوظ</span></header>
+      <header class="mx-top"><a class="mx-back" href="${ui.back}">→ رجوع</a><span class="mx-round">${m.stage === "final" ? "النهائي" : m.stage === "third" ? "المركز الثالث" : m.stage === "semi" ? "نصف النهائي" : "الجولة " + m.round}</span><span id="mx-save" class="mx-save ok">✓ محفوظ</span></header>
       <div class="mx-clockbox"><small class="mx-ph">${m.played ? "✓ النتيجة معتمدة" : PH[t.ph]}${t.extra && (t.ph === "h1" || t.ph === "h2") ? ` · +${Math.round(t.extra / 60000)} د` : ""}</small>
         <div id="mx-clock" class="mx-clock num">${t.ph === "pre" ? fmtClock(t.half * 60000) : t.ph === "end" ? "0:00" : fmtClock(left)}</div>
         ${left <= 0 && (t.ph === "h1" || t.ph === "h2") && !m.played ? `<p class="mx-over">انتهى الوقت</p>` : ""}
